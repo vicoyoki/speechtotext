@@ -1,0 +1,27 @@
+{
+  "name": "functions",
+  "description": "Cloud Functions for AI Meeting Recorder",
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "shell": "firebase functions:shell",
+    "start": "npm run shell",
+    "deploy": "firebase deploy --only functions",
+    "logs": "firebase functions:log"
+  },
+  "engines": {
+    "node": "20"
+  },
+  "main": "index.js",
+  "dependencies": {
+    "@google-cloud/speech": "^6.3.0",
+    "@google-cloud/video-transcoder": "^4.4.1",
+    "@google-cloud/vertexai": "^1.10.0",
+    "firebase-admin": "^12.0.0",
+    "firebase-functions": "^4.8.1",
+    "google-gax": "^4.3.3"
+  },
+  "devDependencies": {
+    "firebase-functions-test": "^3.1.0"
+  },
+  "private": true
+}

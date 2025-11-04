@@ -1,0 +1,17 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /meetings/{meetingId} {
+      // Allow authenticated user to create their own meeting documents
+      allow create: if request.auth != null && request.auth.uid == request.resource.data.userId;
+
+      // Allow authenticated user to read and delete their own meeting documents
+      allow read, delete: if request.auth != null && request.auth.uid == resource.data.userId;
+
+      // Allow authenticated user to update their own meeting documents
+      // OR allow requests from Cloud Functions to update specific fields
+      allow update: if request.auth != null && request.auth.uid == resource.data.userId
+                    || (request.auth == null && request.resource.data.keys().hasOnly(['transcript', 'summary', 'audioUrl']));
+    }
+  }
+}
